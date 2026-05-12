@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ИИ в профессиях будущего</title>
+
+<style>
+:root{
+  --bg:#060913;
+  --panel:rgba(255,255,255,0.06);
+  --stroke:rgba(255,255,255,0.12);
+  --text:#eef1ff;
+  --muted:#a7b0d6;
+  --blue:#4da3ff;
+  --purple:#8b5cf6;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:system-ui, Arial, sans-serif;
+}
+
+body{
+  background: radial-gradient(circle at top, #0f1630 0%, var(--bg) 60%);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ===== Animated background ===== */
+.bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+
+.blob{
+  position:absolute;
+  width:650px;
+  height:650px;
+  filter:blur(100px);
+  opacity:0.35;
+  animation:move 14s infinite ease-in-out;
+}
+
+.blob.one{
+  background:radial-gradient(circle, var(--purple), transparent 60%);
+  top:-200px;
+  left:-200px;
+}
+
+.blob.two{
+  background:radial-gradient(circle, var(--blue), transparent 60%);
+  bottom:-200px;
+  right:-200px;
+  animation-delay:4s;
+}
+
+@keyframes move{
+  0%,100%{ transform:translate(0,0) scale(1); }
+  50%{ transform:translate(60px,40px) scale(1.15); }
+}
+
+/* ===== Layout ===== */
+section{
+  padding:110px 10%;
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  perspective:1400px;
+}
+
+.hero-inner{
+  transform-style:preserve-3d;
+  transition:transform 0.08s ease-out;
+}
+
+/* kinetic text */
+.kinetic span{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(40px) scale(0.8);
+  animation:in 0.7s forwards;
+  background:linear-gradient(90deg,var(--purple),var(--blue));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+@keyframes in{
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+.hero h1{
+  font-size:clamp(2.3rem,5vw,4.2rem);
+  line-height:1.05;
+}
+
+.hero p{
+  margin-top:20px;
+  color:var(--muted);
+  max-width:720px;
+  margin-inline:auto;
+}
+
+/* badge */
+.badge{
+  display:inline-block;
+  padding:6px 14px;
+  border:1px solid var(--stroke);
+  border-radius:999px;
+  margin-bottom:18px;
+  color:var(--muted);
+}
+
+/* button */
+.btn{
+  display:inline-block;
+  margin-top:30px;
+  padding:14px 28px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--purple),var(--blue));
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 25px 60px rgba(139,92,246,0.35);
+}
+
+/* ===== glass cards ===== */
+.glass{
+  background:var(--panel);
+  border:1px solid var(--stroke);
+  backdrop-filter:blur(14px);
+  border-radius:20px;
+  padding:28px;
+}
+
+/* titles */
+h2{
+  text-align:center;
+  font-size:2.3rem;
+  margin-bottom:40px;
+}
+
+/* grid */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+/* speakers */
+.speakers{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  text-align:center;
+}
+
+.avatar{
+  width:82px;
+  height:82px;
+  margin:0 auto 12px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2rem;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+}
+
+/* debate */
+.debate{
+  display:grid;
+  grid-template-columns:1fr 120px 1fr;
+  gap:20px;
+  align-items:center;
+  text-align:center;
+}
+
+.vs{
+  font-size:2.6rem;
+  font-weight:800;
+  color:var(--purple);
+}
+
+/* reveal animation */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:0.9s ease;
+}
+
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* responsive */
+@media(max-width:768px){
+  section{ padding:80px 6%; }
+  .debate{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+</div>
+
+<!-- HERO -->
+<section class="hero reveal">
+  <div class="hero-inner">
+
+    <div class="badge">Студенческая конференция</div>
+
+    <h1 class="kinetic">
+      ИИ в профессиях будущего:<br/>
+      исчезнет ли человек?
+    </h1>
+
+    <p>
+      Футуристическая конференция о роли человека в эпоху искусственного интеллекта
+    </p>
+
+    <a class="btn" href="#register">Участвовать</a>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="reveal">
+  <h2>О мероприятии</h2>
+  <div class="glass">
+    <p style="color:var(--muted);text-align:center;">
+      Обсуждаем будущее профессий, автоматизацию и новые роли человека в мире ИИ.
+    </p>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section class="reveal">
+  <h2>Программа</h2>
+
+  <div class="grid">
+    <div class="glass"><h3>10:00</h3><p style="color:var(--muted)">Открытие</p></div>
+    <div class="glass"><h3>10:30</h3><p style="color:var(--muted)">ИИ и профессии</p></div>
+    <div class="glass"><h3>11:30</h3><p style="color:var(--muted)">Кейсы</p></div>
+    <div class="glass"><h3>12:30</h3><p style="color:var(--muted)">Дебаты</p></div>
+  </div>
+</section>
+
+<!-- SPEAKERS -->
+<section class="reveal">
+  <h2>Спикеры</h2>
+
+  <div class="speakers">
+
+    <div class="glass">
+      <div class="avatar">🧑‍💻</div>
+      <h3>Алексей</h3>
+      <p style="color:var(--muted)">ML-исследователь</p>
+    </div>
+
+    <div class="glass">
+      <div class="avatar">👩‍💼</div>
+      <h3>Мария</h3>
+      <p style="color:var(--muted)">HR-аналитик</p>
+    </div>
+
+    <div class="glass">
+      <div class="avatar">👨‍🔬</div>
+      <h3>Даниил</h3>
+      <p style="color:var(--muted)">AI-разработчик</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- DEBATE -->
+<section class="reveal">
+  <h2>Человек vs ИИ</h2>
+
+  <div class="debate">
+
+    <div class="glass">
+      <h3>ИИ заменит человека</h3>
+      <p style="color:var(--muted)">Автоматизация изменит рынок труда</p>
+    </div>
+
+    <div class="vs">VS</div>
+
+    <div class="glass">
+      <h3>ИИ усилит человека</h3>
+      <p style="color:var(--muted)">Технологии расширят возможности</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- DATE -->
+<section class="reveal">
+  <h2>Дата и место</h2>
+
+  <div class="glass" style="text-align:center;color:var(--muted);font-size:1.1rem;">
+    📍 Корочанский техникум<br/>
+    📅 12 мая 2026
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="reveal">
+  <h2>Регистрация</h2>
+
+  <div class="glass">
+    <form style="display:flex;flex-direction:column;gap:14px;max-width:500px;margin:auto;">
+      <input placeholder="Имя" style="padding:14px;border:none;border-radius:10px;background:#111a2f;color:white;">
+      <input placeholder="Группа" style="padding:14px;border:none;border-radius:10px;background:#111a2f;color:white;">
+      <input placeholder="Email" style="padding:14px;border:none;border-radius:10px;background:#111a2f;color:white;">
+      <button class="btn" type="submit">Участвовать</button>
+    </form>
+  </div>
+</section>
+
+<footer style="text-align:center;padding:40px;color:var(--muted);">
+  © 2026 Конференция «ИИ в профессиях будущего»
+</footer>
+
+<script>
+
+/* kinetic text */
+const el = document.querySelector(".kinetic");
+const text = el.textContent;
+el.textContent = "";
+
+[...text].forEach((c,i)=>{
+  const span = document.createElement("span");
+  span.textContent = c === " " ? "\u00A0" : c;
+  span.style.animationDelay = i*0.03 + "s";
+  el.appendChild(span);
+});
+
+/* scroll reveal */
+const items = document.querySelectorAll(".reveal");
+
+const obs = new IntersectionObserver(e=>{
+  e.forEach(el=>{
+    if(el.isIntersecting) el.target.classList.add("active");
+  });
+},{threshold:0.15});
+
+items.forEach(i=>obs.observe(i));
+
+/* soft 3D camera */
+const hero = document.querySelector(".hero-inner");
+
+document.addEventListener("mousemove",(e)=>{
+  const x = (e.clientX/window.innerWidth - 0.5);
+  const y = (e.clientY/window.innerHeight - 0.5);
+
+  hero.style.transform = `
+    rotateY(${x*8}deg)
+    rotateX(${-y*8}deg)
+  `;
+});
+</script>
+
+</body>
+</html>
